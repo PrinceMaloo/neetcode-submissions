@@ -1,5 +1,11 @@
 class Solution:
     def hasDuplicate(self, nums: List[int]) -> bool:
-        return len(set(nums)) < len(nums)
+        dict = set()
+        for num in nums:
+            if(num in dict):
+                return True
+
+            dict.add(num)
         
+        return False
         
