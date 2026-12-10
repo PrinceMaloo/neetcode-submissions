@@ -1,25 +1,16 @@
 class Solution:
     def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:
-        start , end = newInterval[0], newInterval[1]
-
-        for interval in intervals:
-            if(interval[0] <= start <= interval[1]):
-                start = interval[0]
-            
-            if(interval[0] <= end <= interval[1]):
-                end = interval[1]          
-        
         result = []
-
         for interval in intervals:
-            if interval[0] < start:
+            if(newInterval[0] > interval[1] or newInterval[1] < interval[0]):
                 result.append(interval)
+                continue
+            
+            newInterval = [min(interval[0], newInterval[0]), max(newInterval[1], interval[1])]
         
-            if interval[1] > end:
-                result.append(interval)
-
-        result.append([start,end])
-        result.sort()
+        result.append(newInterval)
+        result.sort(key = lambda x : x[0])
         return result
+
 
         
