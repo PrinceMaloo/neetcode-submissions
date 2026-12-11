@@ -1,19 +1,14 @@
 class Solution:
     def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:
         intervals.sort(key = lambda x : x[0])
-        res = 0
-        prev_end = intervals[0][1]
+        result = [intervals[0]]
 
-        for i in range(1, len(intervals)):
-            if(intervals[i][0] >= prev_end):
-                prev_end = intervals[i][1]
+        for interval in intervals:
+            if(result[-1][1] <= interval[0]):
+                result.append(interval)
+            elif(interval[1] <= result[-1][1]):
+                result[-1] = interval
             else:
-                res += 1
-                prev_end = min(prev_end, intervals[i][1])
+                continue
         
-        return res
-
-
-
-
-        
+        return len(intervals) - len(result)
