@@ -8,27 +8,22 @@ class Interval(object):
 
 class Solution:
     def minMeetingRooms(self, intervals: List[Interval]) -> int:
-        cnt = 0
-        rooms = {}
+        if not intervals:
+            return 0
 
         intervals.sort(key = lambda x : x.start)
-
-        for interval in intervals:
-            start, end = interval.start, interval.end
-            new_room = True
-            for (i, (_,e)) in rooms.items():
-                if start >= e:
-                    rooms[i] = (start,end)
-                    new_room = False
-                    break
-            
-            if new_room:
-                cnt += 1
-                rooms[cnt] = (start,end)
+        min_heap, res = [intervals[0].end], 1
+        for interval in intervals[1:]:
+            start, end = interval.start , interval.end
+            if(min_heap[0] > start):
+                res += 1
+            else:
+                heapq.heappop(min_heap)
+                
+            heapq.heappush(min_heap, end)
         
-        return len(rooms)
-                
-                
+        return res
+        
 
-
+        
         
