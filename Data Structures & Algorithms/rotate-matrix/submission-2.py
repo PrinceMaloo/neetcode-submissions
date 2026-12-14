@@ -1,35 +1,15 @@
 class Solution:
     def rotate(self, matrix: List[List[int]]) -> None:
-        
-        n = len(matrix)
-        start = 0
-        end = n - 1
-        while(start < end):
-            for i in range(n-1):
-                for index in range(end, start, -1):
-                    matrix[start][index], matrix[start][index - 1] = matrix[start][index-1], matrix[start][index]
+        l, r = 0, len(matrix) - 1
+        while l < r:
+            for i in range(r - l):
+                top, bottom = l, r
+                top_left = matrix[top][l + i]
+                matrix[top][l + i] = matrix[bottom - i][l]
+                matrix[bottom - i][l] = matrix[bottom][r - i]
+                matrix[bottom][r - i] = matrix[top + i][r]
+                matrix[top + i][r] = top_left
 
-                for index in range(start, end, 1):
-                    matrix[end][index], matrix[end][index + 1] = matrix[end][index+1], matrix[end][index]
-                
-                matrix[start][start], matrix[end][end] =  matrix[end][end], matrix[start][start]
-
-                for index in range(start, end-1, 1):
-                    matrix[index][start], matrix[index + 1][start] = matrix[index + 1][start], matrix[index][start]
-
-                for index in range(end, start + 1, -1):
-                    matrix[index][end], matrix[index - 1][end] = matrix[index - 1][end], matrix[index][end]
-                
-
-            start += 1
-            end -= 1
-            n -= 2
-
-            
-
-    
-
-
-
-        
+            l += 1
+            r -= 1
         
