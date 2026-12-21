@@ -7,45 +7,19 @@
 
 class Solution:   
     def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:
-        if(root is None and subRoot is not None):
+        if not root and subRoot:
             return False
-            
-        if(root is None and subRoot is None):
+
+        if self.isSameTree(root, subRoot):
+            return True
+                  
+        return (self.isSubtree(root.left, subRoot) or self.isSubtree(root.right, subRoot))
+
+    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:  
+        if not q and not p:
             return True
 
-        flag = self.isSameTree(root,subRoot)
-
-        if(flag):
-            return flag
-
-        return flag or self.isSubtree(root.left,subRoot) or self.isSubtree(root.right,subRoot)
-    
-    def isSameTree(self,root,subRoot):
-        q1 = deque()
-        q2 = deque()
-
-        q1.append(root)
-        q2.append(subRoot)
-
-        while(q1 and q2):
-            for _ in range(len(q1)):
-                e1 = q1.popleft()
-                e2 = q2.popleft()
-                
-                if(e1 is None and e2 is None):
-                    continue
-                
-                if(e1 is None or e2 is None or e1.val != e2.val):
-                    return False
-                
-                q1.append(e1.left)
-                q1.append(e1.right)
-                q2.append(e2.left)
-                q2.append(e2.right)
-            
-        return True
-
-        
-
-        
-    
+        if (not p and q) or (p and not q) or (p.val != q.val):
+            return False
+       
+        return (self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right))
